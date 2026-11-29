@@ -1,9 +1,15 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
 
-router = APIRouter()
+router = APIRouter(
+    prefix="/crop"
+)
 
-class CropInput(BaseModel):
+
+class CropInput(
+    BaseModel
+):
+
     nitrogen: float
     phosphorus: float
     potassium: float
@@ -12,16 +18,39 @@ class CropInput(BaseModel):
     ph: float
     rainfall: float
 
-@router.post("/crop/recommend")
-def recommend_crop(data: CropInput):
 
-    if data.nitrogen > 80:
-        crop = "Wheat"
-    elif data.rainfall > 150:
+@router.post("/recommend")
+def recommend(
+    data: CropInput
+):
+
+    if data.rainfall > 180:
+
         crop = "Rice"
+
+    elif data.temperature > 25:
+
+        crop = "Corn"
+
     else:
-        crop = "Barley"
+
+        crop = "Wheat"
 
     return {
-        "recommended_crop": crop
+
+        "recommended_crop":
+        crop
+    }
+
+
+@router.get("/status")
+def status():
+
+    return {
+
+        "service":
+        "Crop Recommendation",
+
+        "status":
+        "online"
     }
