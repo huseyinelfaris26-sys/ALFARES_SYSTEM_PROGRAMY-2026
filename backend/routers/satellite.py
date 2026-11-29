@@ -1,18 +1,30 @@
 from fastapi import APIRouter
 
-router = APIRouter()
+router = APIRouter(
+    prefix="/satellite"
+)
 
-
-@router.get("/satellite/ndvi")
-def ndvi():
+@router.get("/ndvi")
+def ndvi_info():
 
     return {
 
         "formula":
-
         "(NIR-RED)/(NIR+RED)",
 
-        "status":
+        "description":
+        "Normalized Difference Vegetation Index"
+    }
 
+
+@router.get("/health")
+def health():
+
+    return {
+
+        "service":
+        "Sentinel-2",
+
+        "status":
         "ready"
     }
