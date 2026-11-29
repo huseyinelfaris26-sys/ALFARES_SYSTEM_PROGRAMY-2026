@@ -6,10 +6,6 @@ python-multipart
 numpy
 pandas
 pillow
-opencv-python
-torch
-torchvision
-transformers
 openmeteo-requests
 requests-cache
 retry-requests
