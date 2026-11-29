@@ -4,10 +4,22 @@ from services.eppo_service import (
     search_name
 )
 
-router = APIRouter()
+router = APIRouter(
+    prefix="/eppo"
+)
 
-
-@router.get("/eppo/search")
-def search(name: str):
+@router.get("/search")
+def search_pest(
+    name: str
+):
 
     return search_name(name)
+
+
+@router.get("/status")
+def status():
+
+    return {
+        "service": "EPPO",
+        "status": "online"
+    }
