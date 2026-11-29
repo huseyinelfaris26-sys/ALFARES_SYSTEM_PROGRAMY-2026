@@ -1,11 +1,8 @@
 .env
-
 __pycache__/
-
-uploads/
-
-generated_reports/
-
 *.pyc
-
-*.log
+venv/
+uploads/*
+!uploads/.gitkeep
+generated_reports/*
+!generated_reports/.gitkeep
