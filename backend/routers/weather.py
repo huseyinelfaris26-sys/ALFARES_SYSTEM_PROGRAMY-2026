@@ -21,3 +21,16 @@ def weather_status():
         "service": "Open-Meteo",
         "status": "online"
     }
+
+from services.visualcrossing_service import (
+    get_current_weather
+)
+
+@router.get(
+    "/current"
+)
+def current_weather():
+
+    return get_current_weather(
+        "Deir ez-Zor"
+    )
