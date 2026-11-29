@@ -1,0 +1,22 @@
+{
+  "Rice": {
+    "arabic": "الأرز",
+    "ph_min": 5.5,
+    "ph_max": 7.0
+  },
+  "Wheat": {
+    "arabic": "القمح",
+    "ph_min": 6.0,
+    "ph_max": 7.5
+  },
+  "Corn": {
+    "arabic": "الذرة",
+    "ph_min": 5.8,
+    "ph_max": 7.2
+  },
+  "Barley": {
+    "arabic": "الشعير",
+    "ph_min": 6.0,
+    "ph_max": 8.0
+  }
+}
