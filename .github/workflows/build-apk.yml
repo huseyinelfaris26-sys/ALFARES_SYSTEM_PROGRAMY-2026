@@ -28,6 +28,14 @@ jobs:
       - name: Get packages
         run: flutter pub get
 
+      - name: Fix missing android folder
+        run: |
+          if [ ! -f android/app/build.gradle ]; then
+            echo "android folder missing, recreating..."
+            flutter create --platforms=android .
+          fi
+          ls -l android/app/build.gradle
+
       - name: Build APK
         run: flutter build apk --release
 
