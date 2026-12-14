@@ -1,0 +1,62 @@
+name: Build Android APK
+
+on:
+  push:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v5
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Generate Android project scaffold
+        working-directory: frontend_mobile
+        run: |
+          flutter create \
+            --platforms android \
+            --project-name alfares_app \
+            --org com.alfares \
+            --no-pub \
+            "$RUNNER_TEMP/alfares_app"
+          cp pubspec.yaml "$RUNNER_TEMP/alfares_app/pubspec.yaml"
+          cp -R lib/. "$RUNNER_TEMP/alfares_app/lib/"
+          mkdir -p "$RUNNER_TEMP/alfares_app/assets"
+          cp -R assets/. "$RUNNER_TEMP/alfares_app/assets/"
+
+      - name: Resolve Flutter dependencies
+        working-directory: ${{ runner.temp }}/alfares_app
+        run: flutter pub get
+
+      - name: Analyze Flutter sources
+        working-directory: ${{ runner.temp }}/alfares_app
+        run: flutter analyze --no-fatal-infos lib
+
+      - name: Build release APK
+        working-directory: ${{ runner.temp }}/alfares_app
+        run: flutter build apk --release
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: alfares-android-apk
+          path: ${{ runner.temp }}/alfares_app/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
