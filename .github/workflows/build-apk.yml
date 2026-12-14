@@ -28,13 +28,16 @@ jobs:
       - name: Get packages
         run: flutter pub get
 
-      - name: Fix missing android folder
+      - name: Fix Android V1 embedding - rebuild android folder
         run: |
-          if [ ! -f android/app/build.gradle ]; then
-            echo "android folder missing, recreating..."
-            flutter create --platforms=android .
-          fi
-          ls -l android/app/build.gradle
+          echo "Deleting broken old android folder..."
+          rm -rf android
+          echo "Creating fresh Android V2 folder..."
+          flutter create --platforms=android .
+          echo "Getting packages again..."
+          flutter pub get
+          echo "Checking embedding..."
+          grep -r "flutterEmbedding" android/app/src/main/AndroidManifest.xml
 
       - name: Build APK
         run: flutter build apk --release
