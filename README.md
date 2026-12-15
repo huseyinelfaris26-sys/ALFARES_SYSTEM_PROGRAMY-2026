@@ -9,30 +9,6 @@ ALFARES SYSTEM - Complete Business Management System
 ![License](https://img.shields.io/badge/License-Private-red)
 
 ---
-
-## 📱 عن المشروع | About The Project
-
-نظام الفارس 2026 هو تطبيق متكامل لإدارة الأعمال، يجمع بين تطبيق الموبايل،
-لوحة التحكم، والخادم الخلفي (Backend) في مشروع واحد.
-
-ALFARES SYSTEM 2026 is a complete management system that combines
-a mobile app, dashboard, and backend server in one project.
-
-### المميزات | Features
-
-- ✅ تطبيق موبايل Flutter سريع وسهل الاستخدام
-- ✅ واجهة عربية كاملة
-- ✅ إدارة الحوالات والتحويلات المالية
-- ✅ إشعارات فورية
-- ✅ دعم 【entity-Android¦canonical_name=Android】 APK
-- ✅ لوحة تحكم للإدارة
-- ✅ خادم Backend آمن
-
----
-
-## 📁 بنية المشروع | Project Structure
-# ALFARES_SYSTEM_PROGRAMY-2026
-
 نظام الفارس - نظام متكامل لإدارة الأعمال والمشاريع
 ALFARES SYSTEM - Complete Business Management System
 
