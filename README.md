@@ -1,16 +1,4 @@
-# ALFARES_SYSTEM_PROGRAMY-2026
-
-نظام الفارس - نظام متكامل لإدارة الأعمال والمشاريع
-ALFARES SYSTEM - Complete Business Management System
-
-![Flutter](https://img.shields.io/badge/Flutter-3.50-blue)
-![Dart](https://img.shields.io/badge/Dart-3.x-blue)
-![【entity-Android¦canonical_name=Android】](https://img.shields.io/badge/Android-APK-green)
-![License](https://img.shields.io/badge/License-Private-red)
-
----
-نظام الفارس - نظام متكامل لإدارة الأعمال والمشاريع
-ALFARES SYSTEM - Complete Business Management System
+# ALFARES_SYSTEM_PROGRAMY-
 
 ![Flutter](https://img.shields.io/badge/Flutter-3.50-blue)
 ![Dart](https://img.shields.io/badge/Dart-3.x-blue)
