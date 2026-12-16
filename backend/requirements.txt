@@ -1,13 +1,36 @@
-fastapi>=0.110.0
-uvicorn[standard]>=0.27.0
-requests>=2.31.0
-python-dotenv>=1.0.0
+# --- Web Framework & Server ---
+fastapi>=0.110.0,<1.0.0
+uvicorn[standard]>=0.27.0,<1.0.0
+pydantic>=2.6.0,<3.0.0
+pydantic-settings>=2.2.0,<3.0.0
+python-dotenv>=1.0.1
 python-multipart>=0.0.9
-numpy>=1.26.0
-pandas>=2.1.0
-pillow>=10.0.0
-openmeteo-requests>=1.1.0
-requests-cache>=1.1.0
+
+# --- HTTP Clients ---
+httpx>=0.27.0
+requests>=2.31.0
+
+# --- Data & Image Processing ---
+numpy>=1.26.0,<2.0.0
+pandas>=2.2.0,<3.0.0
+pillow>=10.2.0
+
+# --- AI Model Inference (اختر المحرك الذي دربت به نموذجك فقط واحذف التعليق #) ---
+onnxruntime>=1.17.0
+# torch>=2.2.0
+# torchvision>=0.17.0
+# ultralytics>=8.1.0
+
+# --- Weather (Open-Meteo) ---
+openmeteo-requests>=1.2.0
+requests-cache>=1.2.0
 retry-requests>=2.0.0
-reportlab>=4.0.0
-pydantic>=2.0.0
+
+# --- PDF Reports with Full Arabic Support ---
+reportlab>=4.1.0
+arabic-reshaper>=3.0.0
+python-bidi>=0.4.2
+
+# --- QR Code & IoT (MQTT) ---
+qrcode[pil]>=7.4.2
+paho-mqtt>=2.0.0
