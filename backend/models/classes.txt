@@ -1,73 +1,21 @@
-import json
-import re
-from pathlib import Path
-from typing import Dict, List, TypedDict
+from backend.utils.class_loader import get_pest_registry
 
+registry = get_pest_registry()
 
-class PestClass(TypedDict):
-    id: int
-    name: str
-    name_ar: str
-    crop: str
+# 1. عند التنبؤ بفئة واحدة:
+result = registry.format_prediction(class_id=7, confidence=0.9432)
+# النتيجة:
+# {
+#     "id": 7,
+#     "name": "Brown Planthopper",
+#     "name_ar": "نطاط النبات البني",
+#     "crop": "Rice",
+#     "confidence": 0.9432
+# }
 
+# 2. عند تمرير مصفوفة الاحتمالات كاملة من النموذج (102 قيمة) لاستخراج أعلى 3 نتائج:
+# probs = model_output.squeeze().tolist()
+# top_3 = registry.format_top_k(probs, k=3)
 
-class ClassLoader:
-    EXPECTED_CLASSES = 102
-
-    def __init__(self, models_dir: str | Path = "backend/models") -> None:
-        self.models_dir = Path(models_dir)
-        self.classes: List[PestClass] = self._load()
-        self.by_id: Dict[int, PestClass] = {c["id"]: c for c in self.classes}
-
-    def _load(self) -> List[PestClass]:
-        json_path = self.models_dir / "classes.json"
-        txt_path = self.models_dir / "classes.txt"
-
-        if json_path.exists():
-            with json_path.open("r", encoding="utf-8") as f:
-                data = json.load(f)
-            classes = [
-                PestClass(
-                    id=int(item["id"]),
-                    name=item["name"].strip(),
-                    name_ar=item.get("name_ar", item["name"]).strip(),
-                    crop=item.get("crop", "Unknown").strip(),
-                )
-                for item in data
-            ]
-        elif txt_path.exists():
-            classes = []
-            with txt_path.open("r", encoding="utf-8") as f:
-                for idx, raw_line in enumerate(f):
-                    line = raw_line.strip()
-                    if not line:
-                        continue
-                    # إزالة الترقيم في بداية السطر تلقائياً إن وجد (مثل "1 rice leaf roller")
-                    clean_name = re.sub(r"^\d+\s+", "", line)
-                    classes.append(
-                        PestClass(
-                            id=len(classes),
-                            name=clean_name,
-                            name_ar=clean_name,
-                            crop="Unknown",
-                        )
-                    )
-        else:
-            raise FileNotFoundError(
-                f"لم يتم العثور على classes.json أو classes.txt داخل {self.models_dir}"
-            )
-
-        if len(classes) != self.EXPECTED_CLASSES:
-            raise ValueError(
-                f"عدد الفئات غير متطابق: المتوقع {self.EXPECTED_CLASSES}، الموجود {len(classes)}"
-            )
-
-        return classes
-
-    def get_label(self, class_id: int) -> PestClass:
-        if class_id not in self.by_id:
-            raise IndexError(f"رقم الفئة {class_id} خارج النطاق (0-{self.EXPECTED_CLASSES - 1})")
-        return self.by_id[class_id]
-
-    def get_names(self) -> List[str]:
-        return [c["name"] for c in self.classes]
+# 3. جلب آفات محصول معين:
+rice_pests = registry.search_by_crop("Rice")
