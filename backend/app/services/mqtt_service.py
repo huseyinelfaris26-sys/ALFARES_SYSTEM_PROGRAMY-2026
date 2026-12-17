@@ -1,17 +1,13 @@
 import json
 import logging
 from typing import Any
-
 import paho.mqtt.client as mqtt
-
 from app.core.config import settings
 
 logger = logging.getLogger("alfares.mqtt")
 
 
 class MQTTManager:
-    """مدير MQTT متوافق مع paho-mqtt 2.2+ و CallbackAPIVersion.VERSION2."""
-
     def __init__(self) -> None:
         self._client = mqtt.Client(
             callback_api_version=mqtt.CallbackAPIVersion.VERSION2,
@@ -22,34 +18,21 @@ class MQTTManager:
         self._client.on_message = self._on_message
         self._connected = False
 
-    def _on_connect(
-        self,
-        client: mqtt.Client,
-        userdata: Any,
-        flags: mqtt.ConnectFlags,
-        reason_code: mqtt.ReasonCode,
-        properties: mqtt.Properties | None,
-    ) -> None:
+    def _on_connect(self, client, userdata, flags, reason_code, properties) -> None:
         if reason_code.is_failure:
-            logger.error("فشل الاتصال بخادم MQTT: %s", reason_code)
+            logger.error("MQTT connect failed: %s", reason_code)
             self._connected = False
             return
         self._connected = True
-        topic = f"{settings.mqtt_topic_prefix}/+/telemetry"
-        client.subscribe(topic, qos=1)
-        logger.info("تم الاتصال بخادم MQTT والاشتراك في %s", topic)
+        client.subscribe(f"{settings.mqtt_topic_prefix}/+/telemetry", qos=1)
+        logger.info("Connected to MQTT broker")
 
-    def _on_message(
-        self,
-        client: mqtt.Client,
-        userdata: Any,
-        message: mqtt.MQTTMessage,
-    ) -> None:
+    def _on_message(self, client, userdata, message) -> None:
         try:
             payload = json.loads(message.payload.decode("utf-8"))
-            logger.info("رسالة IoT من %s: %s", message.topic, payload)
+            logger.info("IoT message from %s: %s", message.topic, payload)
         except Exception as exc:
-            logger.warning("تعذر تحليل رسالة MQTT: %s", exc)
+            logger.warning("Invalid MQTT message: %s", exc)
 
     def start(self) -> None:
         self._client.connect_async(settings.mqtt_broker, settings.mqtt_port, keepalive=60)
