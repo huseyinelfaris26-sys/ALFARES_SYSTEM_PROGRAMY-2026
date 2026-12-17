@@ -1,73 +1,34 @@
-from dotenv import load_dotenv
-load_dotenv()
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
-import os
 
-from routers.weather import router as weather_router
-from routers.disease import router as disease_router
-from routers.eppo import router as eppo_router
-from routers.satellite import router as satellite_router
-from routers.crop import router as crop_router
-from routers.soil import router as soil_router
-from routers.report import router as report_router
+from app.api.v1.router import router as api_v1_router
+from app.core.config import settings
+from app.db.database import init_db
+from app.services.mqtt_service import mqtt_manager
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    init_db()
+    mqtt_manager.start()
+    yield
+    mqtt_manager.stop()
+
 
 app = FastAPI(
-    title="ALFARES SMART AGRICULTURE API",
-    description="نظام الفارس للزراعة الذكية - ALFARES_SYSTEM_PROGRAMY-2026",
-    version="1.1.0",
-    contact={
-        "name": "ALFARES Team",
-    }
+    title=settings.app_name,
+    version=settings.app_version,
+    lifespan=lifespan,
 )
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=settings.cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
-    allow_headers=["*"]
+    allow_headers=["*"],
 )
 
-# Serve generated reports and uploads if needed
-if os.path.exists("generated_reports"):
-    app.mount("/reports_files", StaticFiles(directory="generated_reports"), name="reports_files")
-
-app.include_router(weather_router, tags=["Weather"])
-app.include_router(disease_router, tags=["Disease Detection"])
-app.include_router(eppo_router, tags=["EPPO"])
-app.include_router(satellite_router, tags=["Satellite"])
-app.include_router(crop_router, tags=["Crop Recommendation"])
-app.include_router(soil_router, tags=["Soil"])
-app.include_router(report_router, tags=["Reports"])
-
-
-@app.get("/")
-def root():
-    return {
-        "project": "ALFARES_SYSTEM_PROGRAMY-2026",
-        "name": "ALFARES SMART AGRICULTURE",
-        "name_ar": "نظام الفارس للزراعة الذكية",
-        "status": "online",
-        "version": "1.1.0",
-        "modules": [
-            "weather",
-            "crop",
-            "disease",
-            "eppo",
-            "satellite",
-            "soil",
-            "report"
-        ],
-        "docs": "/docs"
-    }
-
-
-@app.get("/health")
-def health():
-    return {
-        "status": "healthy",
-        "version": "1.1.0"
-    }
+app.include_router(api_v1_router, prefix=settings.api_v1_prefix)
