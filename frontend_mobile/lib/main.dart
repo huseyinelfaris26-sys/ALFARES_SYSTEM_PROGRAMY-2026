@@ -1,34 +1,26 @@
 import 'package:flutter/material.dart';
-
-import 'screens/login_screen.dart';
+import 'features/dashboard/dashboard_screen.dart';
 
 void main() {
-
-  runApp(
-    const AlfaresApp(),
-  );
+  runApp(const AlFaresApp());
 }
 
-class AlfaresApp extends StatelessWidget {
-
-  const AlfaresApp({super.key});
+class AlFaresApp extends StatelessWidget {
+  const AlFaresApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-
     return MaterialApp(
-
+      title: 'الفارس للزراعة الذكية',
       debugShowCheckedModeBanner: false,
-
-      title:
-      "ALFARES SMART AGRICULTURE",
-
       theme: ThemeData(
-        primarySwatch: Colors.green,
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF2E7D32),
+          brightness: Brightness.light,
+        ),
       ),
-
-      home:
-      const LoginScreen(),
+      home: const DashboardScreen(),
     );
   }
 }
