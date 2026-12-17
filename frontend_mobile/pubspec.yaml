@@ -10,11 +10,16 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   dio: ^5.8.0
   image_picker: ^1.1.2
   mobile_scanner: ^6.0.7
   share_plus: ^10.1.4
-  url_launcher: ^6.3.1
+  geolocator: ^13.0.2
+  path_provider: ^2.1.5
+  permission_handler: ^11.3.1
+  intl: ^0.20.2
   cupertino_icons: ^1.0.8
 
 dev_dependencies:
