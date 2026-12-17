@@ -4,13 +4,13 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class FarmLocation(BaseModel):
-    latitude: float = Field(..., ge=-90, le=90, description="خط العرض")
-    longitude: float = Field(..., ge=-180, le=180, description="خط الطول")
+    latitude: float = Field(..., ge=-90, le=90)
+    longitude: float = Field(..., ge=-180, le=180)
 
 
 class WeatherRequest(FarmLocation):
-    days: int = Field(default=7, ge=1, le=16, description="عدد أيام التوقع")
-    timezone: str = Field(default="auto", description="المنطقة الزمنية")
+    days: int = Field(default=7, ge=1, le=16)
+    timezone: str = Field(default="auto")
 
 
 class CurrentWeather(BaseModel):
@@ -35,11 +35,11 @@ class WeatherResponse(BaseModel):
 
 
 class AreaCalculatorRequest(BaseModel):
-    length_m: float = Field(..., gt=0, description="الطول بالأمتار")
-    width_m: float = Field(..., gt=0, description="العرض بالأمتار")
+    length_m: float = Field(..., gt=0)
+    width_m: float = Field(..., gt=0)
     shape: Literal["rectangle", "circle", "triangle"] = "rectangle"
-    plant_spacing_cm: float = Field(default=30.0, gt=0, description="المسافة بين النباتات سم")
-    row_spacing_cm: float = Field(default=70.0, gt=0, description="المسافة بين الصفوف سم")
+    plant_spacing_cm: float = Field(default=30.0, gt=0)
+    row_spacing_cm: float = Field(default=70.0, gt=0)
 
 
 class AreaCalculatorResponse(BaseModel):
@@ -51,8 +51,8 @@ class AreaCalculatorResponse(BaseModel):
 
 
 class AgriCalculatorRequest(BaseModel):
-    area_donums: float = Field(..., gt=0, description="المساحة بالدونم")
-    crop_type: str = Field(default="wheat", description="نوع المحصول")
+    area_donums: float = Field(..., gt=0)
+    crop_type: str = Field(default="wheat")
     irrigation_cycles_per_week: int = Field(default=3, ge=1, le=14)
 
 
