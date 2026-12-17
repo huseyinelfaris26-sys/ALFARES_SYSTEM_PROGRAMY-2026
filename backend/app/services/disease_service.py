@@ -1,17 +1,15 @@
 import io
 import asyncio
 from pathlib import Path
-
 import numpy as np
 from PIL import Image
-
 from app.core.config import settings
 from app.db.database import DISEASE_CATALOG
 from app.schemas.agriculture import DiseaseScanResponse
 
 try:
     import onnxruntime as ort
-except ImportError:  # pragma: no cover
+except ImportError:
     ort = None
 
 _session_cache: dict[str, object] = {}
@@ -23,8 +21,7 @@ def _get_onnx_session(model_path: Path):
     key = str(model_path)
     if key not in _session_cache:
         _session_cache[key] = ort.InferenceSession(
-            key,
-            providers=["CPUExecutionProvider"],
+            key, providers=["CPUExecutionProvider"],
         )
     return _session_cache[key]
 
@@ -33,15 +30,13 @@ def _preprocess_image(image_bytes: bytes, size: int = 224) -> np.ndarray:
     image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
     image = image.resize((size, size))
     arr = np.asarray(image, dtype=np.float32) / 255.0
-    arr = np.transpose(arr, (2, 0, 1))  # CHW
-    return np.expand_dims(arr, axis=0)  # NCHW
+    arr = np.transpose(arr, (2, 0, 1))
+    return np.expand_dims(arr, axis=0)
 
 
 def _diagnose_sync(image_bytes: bytes) -> DiseaseScanResponse:
     session = _get_onnx_session(settings.model_path)
-
     if session is None:
-        # وضع احتياطي ذكي عند عدم توفر ملف ONNX: تحليل متوسط اللون كمؤشر مبدئي
         img = Image.open(io.BytesIO(image_bytes)).convert("RGB").resize((64, 64))
         arr = np.asarray(img, dtype=np.float32)
         green_ratio = float(np.mean((arr[:, :, 1] > arr[:, :, 0]) & (arr[:, :, 1] > 60)))
