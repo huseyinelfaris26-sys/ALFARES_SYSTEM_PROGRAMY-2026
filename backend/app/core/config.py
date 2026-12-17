@@ -4,24 +4,21 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    app_name: str = "ALFARES Smart Agriculture System API"
+    app_name: str = "ALFARES Smart Agriculture API"
     app_version: str = "2.0.0-2026"
     debug: bool = Field(default=False)
     api_v1_prefix: str = "/api/v1"
 
-    # Paths
     base_dir: Path = Path(__file__).resolve().parents[2]
-    db_path: Path = base_dir / "data" / "alfares_agri.db"
+    db_path: Path = base_dir / "data" / "alfares.db"
     model_path: Path = base_dir / "models" / "crop_disease.onnx"
     font_path: Path = base_dir / "assets" / "fonts" / "Amiri-Regular.ttf"
     cache_dir: Path = base_dir / ".cache"
 
-    # MQTT IoT
     mqtt_broker: str = "broker.hivemq.com"
     mqtt_port: int = 1883
     mqtt_topic_prefix: str = "alfares/farm"
 
-    # CORS
     cors_origins: list[str] = ["*"]
 
     model_config = SettingsConfigDict(
