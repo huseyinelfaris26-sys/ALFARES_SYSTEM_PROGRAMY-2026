@@ -2,7 +2,6 @@ import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Iterator
-
 from app.core.config import settings
 
 DISEASE_CATALOG = {
@@ -30,9 +29,7 @@ DISEASE_CATALOG = {
             "رش محلول بيكربونات البوتاسيوم 5 غ/لتر أو مبيد كبريتي.",
             "تحسين التهوية وإزالة النموات الزائدة.",
         ],
-        "prevention": [
-            "تنظيم المسافات بين الصفوف وتجنب الري العلوي.",
-        ],
+        "prevention": ["تنظيم المسافات بين الصفوف وتجنب الري العلوي."],
     },
     "healthy": {
         "crop": "نبات سليم",
