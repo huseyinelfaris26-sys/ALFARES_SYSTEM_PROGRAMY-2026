@@ -1,17 +1,11 @@
 from fastapi import APIRouter, File, UploadFile
 from fastapi.responses import Response
-
 from app.db.database import DISEASE_CATALOG, get_connection
 from app.schemas.agriculture import (
-    AgriCalculatorRequest,
-    AgriCalculatorResponse,
-    AreaCalculatorRequest,
-    AreaCalculatorResponse,
-    DiseaseScanResponse,
-    IoTTelemetryIn,
-    QRGenerateRequest,
-    WeatherRequest,
-    WeatherResponse,
+    AgriCalculatorRequest, AgriCalculatorResponse,
+    AreaCalculatorRequest, AreaCalculatorResponse,
+    DiseaseScanResponse, IoTTelemetryIn,
+    QRGenerateRequest, WeatherRequest, WeatherResponse,
 )
 from app.services.disease_service import diagnose_crop_image
 from app.services.mqtt_service import mqtt_manager
@@ -42,16 +36,14 @@ async def calculate_area(payload: AreaCalculatorRequest) -> AreaCalculatorRespon
     else:
         area = payload.length_m * payload.width_m
 
-    area_hectares = area / 10_000
-    area_donums = area / 1_000  # الدونم = 1000 م²
     plant_spacing_m = payload.plant_spacing_cm / 100
     row_spacing_m = payload.row_spacing_cm / 100
     estimated_plants = max(1, int(area / (plant_spacing_m * row_spacing_m)))
 
     return AreaCalculatorResponse(
         area_m2=round(area, 2),
-        area_hectares=round(area_hectares, 4),
-        area_donums=round(area_donums, 4),
+        area_hectares=round(area / 10_000, 4),
+        area_donums=round(area / 1_000, 4),
         estimated_plants=estimated_plants,
         water_requirement_liters_per_irrigation=round(area * 4.5, 1),
     )
@@ -78,34 +70,27 @@ async def calculate_agriculture(payload: AgriCalculatorRequest) -> AgriCalculato
     )
 
 
-@router.post("/disease/scan", response_model=DiseaseScanResponse, tags=["التشخيص بالكاميرا"])
+@router.post("/disease/scan", response_model=DiseaseScanResponse, tags=["التشخيص"])
 async def scan_crop_disease(file: UploadFile = File(...)) -> DiseaseScanResponse:
-    image_bytes = await file.read()
-    return await diagnose_crop_image(image_bytes)
+    return await diagnose_crop_image(await file.read())
 
 
-@router.get("/disease/catalog", tags=["التشخيص بالكاميرا"])
+@router.get("/disease/catalog", tags=["التشخيص"])
 async def disease_catalog() -> dict:
     return DISEASE_CATALOG
 
 
 @router.post("/qr/generate", tags=["QR"])
 async def generate_qr(payload: QRGenerateRequest) -> Response:
-    png_bytes = generate_qr_png(payload)
-    return Response(content=png_bytes, media_type="image/png")
+    return Response(content=generate_qr_png(payload), media_type="image/png")
 
 
 @router.post("/reports/pdf", tags=["تقارير PDF"])
 async def generate_pdf_report(
-    farm_name: str,
-    crop: str,
-    area_donums: float,
-    weather_summary: str,
+    farm_name: str, crop: str, area_donums: float, weather_summary: str,
 ) -> Response:
     pdf_bytes = build_farm_report_pdf(
-        farm_name=farm_name,
-        crop=crop,
-        area_donums=area_donums,
+        farm_name=farm_name, crop=crop, area_donums=area_donums,
         weather_summary=weather_summary,
         recommendations=[
             "الري في الصباح الباكر لتقليل الفاقد بالتبخر.",
@@ -114,29 +99,29 @@ async def generate_pdf_report(
         ],
     )
     return Response(
-        content=pdf_bytes,
-        media_type="application/pdf",
+        content=pdf_bytes, media_type="application/pdf",
         headers={"Content-Disposition": "inline; filename=alfares_report.pdf"},
     )
 
 
-@router.post("/iot/telemetry", tags=["إنترنت الأشياء MQTT"])
+@router.post("/iot/telemetry", tags=["IoT"])
 async def receive_telemetry(payload: IoTTelemetryIn) -> dict:
     with get_connection() as conn:
         cur = conn.execute(
-            """
-            INSERT INTO telemetry (device_id, temperature, soil_moisture, humidity, timestamp)
-            VALUES (?, ?, ?, ?, ?)
-            """,
-            (
-                payload.device_id,
-                payload.temperature,
-                payload.soil_moisture,
-                payload.humidity,
-                payload.timestamp.isoformat(),
-            ),
+            """INSERT INTO telemetry (device_id, temperature, soil_moisture, humidity, timestamp)
+               VALUES (?, ?, ?, ?, ?)""",
+            (payload.device_id, payload.temperature, payload.soil_moisture,
+             payload.humidity, payload.timestamp.isoformat()),
         )
         record_id = cur.lastrowid
-
     mqtt_manager.publish_telemetry(payload.device_id, payload.model_dump(mode="json"))
     return {"status": "stored", "id": record_id}
+
+
+@router.get("/iot/telemetry/latest", tags=["IoT"])
+async def get_latest_telemetry(limit: int = 20) -> list[dict]:
+    with get_connection() as conn:
+        rows = conn.execute(
+            "SELECT * FROM telemetry ORDER BY id DESC LIMIT ?", (limit,),
+        ).fetchall()
+    return [dict(row) for row in rows]
