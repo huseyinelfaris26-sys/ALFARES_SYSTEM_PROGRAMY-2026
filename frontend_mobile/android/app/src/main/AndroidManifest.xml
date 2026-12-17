@@ -1,34 +1,16 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <application
-        android:label="ALFARES SYSTEM"
-        android:name="${applicationName}"
-        【entity-android¦canonical_name=Android】:icon="@mipmap/launcher_icon">
-
-        <activity
-            【entity-android¦canonical_name=Android】:name=".MainActivity"
-            【entity-android¦canonical_name=Android】:exported="true"
-            【entity-android¦canonical_name=Android】:launchMode="singleTop"
-            【entity-android¦canonical_name=Android】:theme="@style/LaunchTheme"
-            【entity-android¦canonical_name=Android】:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
-            android:hardwareAccelerated="true"
-            android:windowSoftInputMode="adjustResize">
-
-            <meta-data
-                android:name="io.flutter.embedding.android.NormalTheme"
-                android:resource="@style/NormalTheme" />
-
+        android:label="الفارس للزراعة الذكية"
+        android:usesCleartextTraffic="true">
+        <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <!-- هذا هو إصلاح V1 -> V2، كان عندك 1، لازم يكون 2 -->
-        <meta-data
-            android:name="flutterEmbedding"
-            android:value="2" />
-
     </application>
-    <uses-permission android:name="android.permission.INTERNET" />
 </manifest>
