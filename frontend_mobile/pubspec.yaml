@@ -1,14 +1,20 @@
-name: alfares_system
-description: "ALFARES SYSTEM - نظام الفارس 2026"
-publish_to: 'none'
-version: 1.0.0+1
+name: alfares_smart_agriculture
+description: النظام الذكي للفارس للزراعة الذكية 2026
+publish_to: "none"
+version: 2.0.0+1
 
 environment:
-  sdk: '>=3.14.0 <4.0.0'
+  sdk: ">=3.8.0 <4.0.0"
+  flutter: ">=3.32.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  dio: ^5.8.0
+  image_picker: ^1.1.2
+  mobile_scanner: ^6.0.7
+  share_plus: ^10.1.4
+  url_launcher: ^6.3.1
   cupertino_icons: ^1.0.8
 
 dev_dependencies:
@@ -18,10 +24,3 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-
-  assets:
-    - assets/images/logo.png
-    - assets/images/wheat_field.jpg
-    - assets/images/disease_bg.jpg
-    - assets/images/satellite_bg.jpg
-    - assets/images/robot_bg.jpg
