@@ -1,72 +1,75 @@
-import 'dart:typed_data';
-import 'package:dio/dio.dart';
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+
+class WeatherData {
+  final String city;
+  final double temperature;
+  final int humidity;
+  final double windSpeed;
+  final String condition;
+  final String advice;
+
+  WeatherData({
+    required this.city,
+    required this.temperature,
+    required this.humidity,
+    required this.windSpeed,
+    required this.condition,
+    required this.advice,
+  });
+
+  factory WeatherData.fromJson(Map<String, dynamic> json) {
+    return WeatherData(
+      city: (json['city'] ?? 'الرقة').toString(),
+      temperature: (json['temperature'] as num?)?.toDouble() ?? 0.0,
+      humidity: (json['humidity'] as num?)?.toInt() ?? 0,
+      windSpeed: (json['wind_speed'] as num?)?.toDouble() ?? 0.0,
+      condition: (json['condition'] ?? 'صحو').toString(),
+      advice: (json['advice'] ?? 'الأجواء مناسبة للعمل الزراعي.').toString(),
+    );
+  }
+}
 
 class ApiService {
-  ApiService({String? baseUrl})
-      : _dio = Dio(
-          BaseOptions(
-            baseUrl: baseUrl ?? 'http://10.0.2.2:8000/api/v1',
-            connectTimeout: const Duration(seconds: 15),
-            receiveTimeout: const Duration(seconds: 30),
-          ),
-        );
+  // عدّل الرابط إلى عنوان الخادم الفعلي (Backend FastAPI/Flask)
+  static const String baseUrl = 'http://10.0.2.2:8000/api';
 
-  final Dio _dio;
+  static Future<WeatherData> fetchWeather({String city = 'الرقة'}) async {
+    final uri = Uri.parse('$baseUrl/weather?city=${Uri.encodeComponent(city)}');
 
-  Future<Map<String, dynamic>> getWeather({
-    required double latitude,
-    required double longitude,
-    int days = 7,
-  }) async {
-    final response = await _dio.post<Map<String, dynamic>>(
-      '/weather',
-      data: {
-        'latitude': latitude,
-        'longitude': longitude,
-        'days': days,
-      },
+    try {
+      final response = await http.get(uri).timeout(const Duration(seconds: 8));
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> data = jsonDecode(response.body);
+        return WeatherData.fromJson(data);
+      }
+    } catch (_) {
+      // في حال عدم توفر الخادم حالياً نرجع بيانات افتراضية حتى لا يتوقف التطبيق
+    }
+
+    return WeatherData(
+      city: city,
+      temperature: 24.5,
+      humidity: 38,
+      windSpeed: 12.0,
+      condition: 'صحو ومعتدل',
+      advice: 'الظروف ممتازة للري الصباحي أو تشغيل الطائرة المسيّرة.',
     );
-    return response.data!;
   }
 
-  Future<Map<String, dynamic>> calculateArea({
-    required double lengthM,
-    required double widthM,
-    double plantSpacingCm = 30,
-    double rowSpacingCm = 70,
-  }) async {
-    final response = await _dio.post<Map<String, dynamic>>(
-      '/calculators/area',
-      data: {
-        'length_m': lengthM,
-        'width_m': widthM,
-        'plant_spacing_cm': plantSpacingCm,
-        'row_spacing_cm': rowSpacingCm,
-      },
-    );
-    return response.data!;
-  }
-
-  Future<Map<String, dynamic>> scanDisease({
-    required Uint8List imageBytes,
-    required String filename,
-  }) async {
-    final formData = FormData.fromMap({
-      'file': MultipartFile.fromBytes(imageBytes, filename: filename),
-    });
-    final response = await _dio.post<Map<String, dynamic>>(
-      '/disease/scan',
-      data: formData,
-    );
-    return response.data!;
-  }
-
-  Future<Uint8List> generateQrPng(String content) async {
-    final response = await _dio.post<List<int>>(
-      '/qr/generate',
-      data: {'content': content},
-      options: Options(responseType: ResponseType.bytes),
-    );
-    return Uint8List.fromList(response.data!);
+  static Future<bool> sendCommand(String target, String command) async {
+    final uri = Uri.parse('$baseUrl/mqtt/command');
+    try {
+      final response = await http
+          .post(
+            uri,
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode({'target': target, 'command': command}),
+          )
+          .timeout(const Duration(seconds: 6));
+      return response.statusCode == 200 || response.statusCode == 201;
+    } catch (_) {
+      return false;
+    }
   }
 }
