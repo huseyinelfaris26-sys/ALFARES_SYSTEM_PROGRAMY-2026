@@ -1,0 +1,81 @@
+name: Build Android APK & AAB
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+env:
+  # غيّر هذا المسار إذا كان مشروع Flutter في مجلد آخر مثل: mobile أو .
+  FLUTTER_DIR: frontend_mobile
+  FLUTTER_VERSION: "3.24.0"
+  JAVA_VERSION: "17"
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.FLUTTER_DIR }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: gradle
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Verify Flutter V2 embedding configuration
+        shell: bash
+        run: |
+          MANIFEST_PATH="android/app/src/main/AndroidManifest.xml"
+          if [ ! -f "$MANIFEST_PATH" ]; then
+            echo "Error: $MANIFEST_PATH not found inside ${{ env.FLUTTER_DIR }}."
+            exit 1
+          fi
+          if ! grep -q 'name="flutterEmbedding"' "$MANIFEST_PATH" || ! grep -q 'value="2"' "$MANIFEST_PATH"; then
+            echo "Error: Flutter V2 embedding meta-data is missing in $MANIFEST_PATH."
+            exit 1
+          fi
+          echo "Flutter V2 embedding verified."
+
+      - name: Install Flutter dependencies
+        run: flutter pub get
+
+      - name: Run static analysis
+        run: flutter analyze
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Build release AAB
+        run: flutter build appbundle --release
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: app-release-apk
+          path: ${{ env.FLUTTER_DIR }}/build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Upload AAB artifact
+        uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: app-release-aab
+          path: ${{ env.FLUTTER_DIR }}/build/app/outputs/bundle/release/app-release.aab
