@@ -1,0 +1,244 @@
+{
+  "1": {
+    "english": "rice leaf roller",
+    "arabic": "لفافة أوراق الأرز"
+  },
+  "2": {
+    "english": "rice leaf caterpillar",
+    "arabic": "يرقة أوراق الأرز"
+  },
+  "3": {
+    "english": "paddy stem maggot",
+    "arabic": "ذبابة ساق الأرز"
+  },
+  "4": {
+    "english": "asiatic rice borer",
+    "arabic": "حفار الأرز الآسيوي"
+  },
+  "5": {
+    "english": "yellow rice borer",
+    "arabic": "حفار الأرز الأصفر"
+  },
+  "6": {
+    "english": "rice gall midge",
+    "arabic": "بعوضة أورام الأرز"
+  },
+  "7": {
+    "english": "Rice Stemfly",
+    "arabic": "ذبابة ساق الأرز"
+  },
+  "8": {
+    "english": "brown plant hopper",
+    "arabic": "نطاط النبات البني"
+  },
+  "9": {
+    "english": "white backed plant hopper",
+    "arabic": "نطاط النبات ذو الظهر الأبيض"
+  },
+  "10": {
+    "english": "small brown plant hopper",
+    "arabic": "نطاط النبات البني الصغير"
+  },
+  "11": {
+    "english": "rice water weevil",
+    "arabic": "سوسة ماء الأرز"
+  },
+  "12": {
+    "english": "rice leafhopper",
+    "arabic": "نطاط أوراق الأرز"
+  },
+  "13": {
+    "english": "grain spreader thrips",
+    "arabic": "تربس الحبوب"
+  },
+  "14": {
+    "english": "rice shell pest",
+    "arabic": "آفة قشرة الأرز"
+  },
+  "15": {
+    "english": "grub",
+    "arabic": "يرقة خنفساء"
+  },
+  "16": {
+    "english": "mole cricket",
+    "arabic": "صرصور الخلد"
+  },
+  "17": {
+    "english": "wireworm",
+    "arabic": "الدودة السلكية"
+  },
+  "18": {
+    "english": "white margined moth",
+    "arabic": "عثة بيضاء الحواف"
+  },
+  "19": {
+    "english": "black cutworm",
+    "arabic": "دودة الحشد السوداء"
+  },
+  "20": {
+    "english": "large cutworm",
+    "arabic": "دودة قارضة كبيرة"
+  },
+  "21": {
+    "english": "yellow cutworm",
+    "arabic": "دودة قارضة صفراء"
+  },
+  "22": {
+    "english": "red spider",
+    "arabic": "العنكبوت الأحمر"
+  },
+  {
+  "31": {
+    "english": "wheat blossom midge",
+    "arabic": "بعوضة أزهار القمح"
+  },
+  "32": {
+    "english": "penthaleus major",
+    "arabic": "penthaleus major"
+  },
+  "33": {
+    "english": "longlegged spider mite",
+    "arabic": "العنكبوت الأحمر طويل الأرجل"
+  },
+  "34": {
+    "english": "wheat phloeothrips",
+    "arabic": "تربس القمح"
+  },
+  "35": {
+    "english": "wheat sawfly",
+    "arabic": "ذبابة منشار القمح"
+  },
+  "36": {
+    "english": "cerodonta denticornis",
+    "arabic": "cerodonta denticornis"
+  },
+  "37": {
+    "english": "beet fly",
+    "arabic": "ذبابة البنجر"
+  },
+  "38": {
+    "english": "flea beetle",
+    "arabic": "خنفساء البراغيث"
+  },
+  "39": {
+    "english": "cabbage army worm",
+    "arabic": "دودة الحشد للكرنب"
+  },
+  "40": {
+    "english": "beet army worm",
+    "arabic": "دودة حشد البنجر"
+  },
+  "41": {
+    "english": "Beet spot flies",
+    "arabic": "ذباب بقع البنجر"
+  },
+  "42": {
+    "english": "meadow moth",
+    "arabic": "عثة المروج"
+  },
+  "43": {
+    "english": "beet weevil",
+    "arabic": "سوسة البنجر"
+  },
+  "44": {
+    "english": "sericaorient alismots chulsky",
+    "arabic": "sericaorient alismots chulsky"
+  },
+  "45": {
+    "english": "alfalfa weevil",
+    "arabic": "سوسة البرسيم"
+  },
+  "46": {
+    "english": "flax budworm",
+    "arabic": "دودة براعم الكتان"
+  },
+  "47": {
+    "english": "alfalfa plant bug",
+    "arabic": "بق البرسيم"
+  },
+  "48": {
+    "english": "tarnished plant bug",
+    "arabic": "البق النباتي المشوه"
+  },
+  "49": {
+    "english": "Locustoidea",
+    "arabic": "الجراد"
+  },
+  "50": {
+    "english": "lytta polita",
+    "arabic": "lytta polita"
+  },
+  "51": {
+    "english": "legume blister beetle",
+    "arabic": "خنفساء البثور البقولية"
+  },
+  "52": {
+    "english": "blister beetle",
+    "arabic": "خنفساء البثور"
+  },
+  "53": {
+    "english": "therioaphis maculata Buckton",
+    "arabic": "therioaphis maculata Buckton"
+  },
+  "54": {
+    "english": "odontothrips loti",
+    "arabic": "odontothrips loti"
+  },
+  "55": {
+    "english": "Thrips",
+    "arabic": "التربس"
+  },
+  "56": {
+    "english": "alfalfa seed chalcid",
+    "arabic": "دبور بذور البرسيم"
+  },
+  "57": {
+    "english": "Pieris canidia",
+    "arabic": "Pieris canidia"
+  },
+  "58": {
+    "english": "Apolygus lucorum",
+    "arabic": "Apolygus lucorum"
+  },
+  "59": {
+    "english": "Limacodidae",
+    "arabic": "Limacodidae"
+  },
+  "60": {
+    "english": "Viteus vitifoliae",
+    "arabic": "فيلوكسيرا العنب"
+  }
+}
+  "23": {
+    "english": "corn borer",
+    "arabic": "حفار الذرة"
+  },
+  "24": {
+    "english": "army worm",
+    "arabic": "دودة الحشد"
+  },
+  "25": {
+    "english": "aphids",
+    "arabic": "حشرة المن"
+  },
+  "26": {
+    "english": "Potosiabre vitarsis",
+    "arabic": "Potosiabre vitarsis"
+  },
+  "27": {
+    "english": "peach borer",
+    "arabic": "حفار الخوخ"
+  },
+  "28": {
+    "english": "english grain aphid",
+    "arabic": "من الحبوب الإنجليزي"
+  },
+  "29": {
+    "english": "green bug",
+    "arabic": "البق الأخضر"
+  },
+  "30": {
+    "english": "bird cherry-oataphid",
+    "arabic": "من الشوفان وكرز الطيور"
+  }
+}

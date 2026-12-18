@@ -1,0 +1,21 @@
+from backend.utils.class_loader import get_pest_registry
+
+registry = get_pest_registry()
+
+# 1. عند التنبؤ بفئة واحدة:
+result = registry.format_prediction(class_id=7, confidence=0.9432)
+# النتيجة:
+# {
+#     "id": 7,
+#     "name": "Brown Planthopper",
+#     "name_ar": "نطاط النبات البني",
+#     "crop": "Rice",
+#     "confidence": 0.9432
+# }
+
+# 2. عند تمرير مصفوفة الاحتمالات كاملة من النموذج (102 قيمة) لاستخراج أعلى 3 نتائج:
+# probs = model_output.squeeze().tolist()
+# top_3 = registry.format_top_k(probs, k=3)
+
+# 3. جلب آفات محصول معين:
+rice_pests = registry.search_by_crop("Rice")
