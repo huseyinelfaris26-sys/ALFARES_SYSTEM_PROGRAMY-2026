@@ -1,0 +1,43 @@
+# --- Environment variables ---
+.env
+.env.*
+!.env.example
+
+# --- Python cache & compiled files ---
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Virtual environments ---
+venv/
+.venv/
+env/
+.env_venv/
+
+# --- User uploads & generated reports (تعمل سواء كانت في الجذر أو داخل backend/) ---
+**/uploads/*
+!**/uploads/.gitkeep
+**/generated_reports/*
+!**/generated_reports/.gitkeep
+
+# --- Logs & temporary files ---
+*.log
+logs/
+tmp/
+temp/
+
+# --- IDE & OS files ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- AI Model Weights (احذف علامة # إذا أردت تجاهل ملفات الأوزان الكبيرة عند الرفع لـ GitHub) ---
+# *.pt
+# *.pth
+# *.onnx
+# *.h5
+# *.tflite

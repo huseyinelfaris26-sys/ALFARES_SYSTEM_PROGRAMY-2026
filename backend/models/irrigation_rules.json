@@ -1,0 +1,8 @@
+{
+  "low_moisture": {
+    "action": "irrigate"
+  },
+  "high_moisture": {
+    "action": "stop_irrigation"
+  }
+}

@@ -1,0 +1,61 @@
+name: alfares_smart_agriculture
+description: النظام الذكي للفارس للزراعة الذكية 2026
+publish_to: "none"
+version: 2.0.0+1
+
+environment:
+  sdk: ">=3.8.0 <4.0.0"
+  flutter: ">=3.32.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # Network and storage
+  dio: ^5.8.0
+  connectivity_plus: ^6.1.4
+  shared_preferences: ^2.5.3
+  flutter_secure_storage: ^9.2.4
+  path_provider: ^2.1.5
+
+  # State management
+  flutter_riverpod: ^2.6.1
+
+  # Camera, QR and location
+  image_picker: ^1.1.2
+  mobile_scanner: ^6.0.7
+  geolocator: ^13.0.2
+  permission_handler: ^11.3.1
+
+  # Reports and sharing
+  pdf: ^3.11.3
+  printing: ^5.14.2
+  qr_flutter: ^4.1.0
+  share_plus: ^10.1.4
+
+  # IoT
+  mqtt_client: ^10.8.0
+
+  # Localization and UI
+  intl: ^0.20.2
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.3
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/images/app_icon.png"
+  min_sdk_android: 21
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/

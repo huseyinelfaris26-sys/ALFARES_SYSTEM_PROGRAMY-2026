@@ -1,0 +1,10 @@
+{
+  "Healthy": {
+    "arabic": "نبات سليم",
+    "risk": "low"
+  },
+  "Leaf Blight": {
+    "arabic": "لفحة الأوراق",
+    "risk": "high"
+  }
+}
