@@ -1,4 +1,3 @@
-```yaml
 name: alfares_smart_agriculture
 description: النظام الذكي للفارس للزراعة الذكية 2026
 publish_to: "none"
@@ -9,12 +8,57 @@ environment:
   flutter: ">=3.32.0"
 
 dependencies:
-  flutter: 
+  flutter:
     sdk: flutter
-```
+  flutter_localizations:
+    sdk: flutter
 
-- Usage: This is a `pubspec.yaml` file for a Flutter project.
-- Assumptions: The project is intended for smart agriculture applications.
-- Dependencies: Only Flutter SDK is specified; add more as needed.
-- Versioning: Follows semantic versioning.
-- Publish: Set to "none", indicating it won't be published to pub.dev.
+  # Network and storage
+  dio: ^5.8.0
+  connectivity_plus: ^6.1.4
+  shared_preferences: ^2.5.3
+  flutter_secure_storage: ^9.2.4
+  path_provider: ^2.1.5
+
+  # State management
+  flutter_riverpod: ^2.6.1
+
+  # Camera, QR and location
+  image_picker: ^1.1.2
+  mobile_scanner: ^6.0.7
+  geolocator: ^13.0.2
+  permission_handler: ^11.3.1
+
+  # Reports and sharing
+  pdf: ^3.11.3
+  printing: ^5.14.2
+  qr_flutter: ^4.1.0
+  share_plus: ^10.1.4
+
+  # IoT
+  mqtt_client: ^10.8.0
+
+  # Localization and UI
+  intl: ^0.20.2
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  # Uncomment after you add the folders and files
+  # assets:
+  #   - assets/images/
+  #   - assets/data/
+  #
+  # fonts:
+  #   - family: Cairo
+  #     fonts:
+  #       - asset: assets/fonts/Cairo-Regular.ttf
+  #       - asset: assets/fonts/Cairo-Bold.ttf
+  #         weight: 700
